@@ -1,0 +1,2 @@
+'use strict';
+$('publish32').onclick=async()=>{try{const current=await readAll();if(!current.length&&!confirm('Your local inventory is empty. Publish an empty collection?'))return;if(!confirm('This file is public. Card photos may show grading labels or serial numbers. Review the snapshot before uploading. Continue?'))return;download('public-collection.json',JSON.stringify(vaultSnapshot(current)),'application/json');}catch(e){alert('Export failed: '+e.message)}};
