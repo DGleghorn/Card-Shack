@@ -1,0 +1,39 @@
+/* Shared visual layer; no inventory changes. */
+:root[data-theme=win98],:root[data-theme=binder]{color-scheme:light;background:#008080;color:#151515;font-family:Tahoma,Verdana,Arial,sans-serif;--surface:#c0c0c0;--paper:#fff;--ink:#151515;--navy:#000080;--edge:#808080;--desktop:#008080}
+:root[data-theme=binder]{background:#d6c8ae;--desktop:#d6c8ae;--surface:#e4d8c0;--paper:#fffaf0;--navy:#283e68}
+:root:not([data-theme=gold]) body{background:var(--desktop);color:var(--ink)}
+:root:not([data-theme=gold]) main{background:var(--surface);border:2px outset #eee;max-width:980px;margin:12px auto 0;padding-bottom:110px}
+:root:not([data-theme=gold]) header{background:var(--navy);color:white;border:2px outset #ddd;padding:10px;position:sticky;top:0}
+:root:not([data-theme=gold]) header h1,:root:not([data-theme=gold]) header small,:root:not([data-theme=gold]) header .muted{color:white;font-family:inherit;letter-spacing:0}
+:root:not([data-theme=gold]) h1,:root:not([data-theme=gold]) h2,:root:not([data-theme=gold]) h3,:root:not([data-theme=gold]) .retrohead{font-family:inherit;color:var(--navy)}
+:root:not([data-theme=gold]) :is(.hero,.panel,.stat,.item,.notice,dialog,.metrics>div,.tile){background:var(--paper);color:var(--ink);border:2px inset #eee;border-radius:0;box-shadow:none}
+:root:not([data-theme=gold]) :is(.hero strong,.heroValue,.tile b,.eyebrow){color:var(--navy)}
+:root:not([data-theme=gold]) :is(small,.muted,.retrohead label){color:#444}
+:root:not([data-theme=gold]) :is(button,.btn,select,input,textarea){font-family:inherit;color:var(--ink);background:var(--surface);border:2px outset #eee;border-radius:0;box-shadow:none}
+:root:not([data-theme=gold]) :is(input:not([type=checkbox]),textarea,select){background:var(--paper);border:2px inset #eee}
+:root:not([data-theme=gold]) input[type=checkbox]{accent-color:var(--navy)}
+:root:not([data-theme=gold]) :is(button.active,button.primary,.btn.primary){background:var(--navy);color:white;border:2px inset #aaa}
+:root:not([data-theme=gold]) .tabs{background:var(--surface);border-top:2px outset white}
+:root:not([data-theme=gold]) .tabs button{color:var(--ink);background:var(--surface);border:2px outset #eee}
+:root:not([data-theme=gold]) .tabs button.active{background:#ddd;border:2px inset #eee;color:var(--navy);font-weight:bold}
+:root:not([data-theme=gold]) a{color:var(--navy)}
+:root:not([data-theme=gold]) footer{color:var(--ink);background:var(--surface)}
+:root:not([data-theme=gold]) .eraTile,:root:not([data-theme=gold]) .shelfCover{background:linear-gradient(90deg,#0005 0 11%,#fff3 12%,transparent 14%),#283e68;color:#fff;border:2px solid #1a2434;border-radius:3px;min-height:124px;padding:12px 8px 10px 19px;box-shadow:2px 3px 0 #0004;text-align:center;overflow:hidden}
+:root:not([data-theme=gold]) .eraTile[data-era='2000']{background-color:#743033}:root:not([data-theme=gold]) .eraTile[data-era='2010']{background-color:#365443}:root:not([data-theme=gold]) .eraTile[data-era='2020']{background-color:#454545}
+:root:not([data-theme=gold]) .eraTile img{display:none}
+:root:not([data-theme=gold]) .eraTile .eraName{display:block;background:#eee5cb;color:#202020;font: bold 14px Tahoma,Arial,sans-serif;margin:6px 0;padding:8px 2px;border:1px solid #777;overflow-wrap:anywhere}
+:root:not([data-theme=gold]) :is(.eraTile,.shelfCover) small{color:white;display:block;font-size:11px;margin:4px 0}
+:root:not([data-theme=gold]) #retroBook{background:#283b63;border:2px solid #19263d;padding:8px 5px}
+:root:not([data-theme=gold]) #retroPockets{background:#dcded9;padding:4px;border:1px solid #aaa;gap:4px}
+#retroPockets .pocket{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;aspect-ratio:auto;min-width:0;padding:3px;gap:3px;height:auto}
+#retroPockets .pocket img,#retroPockets .pocket .fallback{width:100%;height:auto;aspect-ratio:2.5/3.5;object-fit:contain;min-height:0}
+#retroPockets .emptyPocket{aspect-ratio:2.5/3.5;min-height:0}
+#retroPockets .pocket .price{position:static;display:block;background:#fff3bb;color:#242424;border:1px solid #b9ad80;border-radius:0;font:bold 11px Tahoma,Arial,sans-serif;padding:4px 1px;text-align:center;white-space:normal;overflow-wrap:anywhere;z-index:1}
+:root:not([data-theme=gold]) #retroPockets .pocket{background:linear-gradient(125deg,#fff8,transparent 35%),#f0f1ed;border:1px solid #a6aaa5;border-radius:2px;color:#222}
+:root:not([data-theme=gold]) #retroPockets .pocket:after{opacity:.35}
+.vaultTotals{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:8px;margin:8px 0;background:#fff3bb;color:#222;border:1px solid #b9ad80;font-size:12px;font-weight:bold}.vaultTotals[hidden]{display:none}.private30 .vaultTotals{display:none}.themePicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;font-size:12px}.themePicker select{padding:7px;max-width:100%}.sportShelf{grid-column:1/-1;margin:12px 0 0}.sportShelf h3{margin:0 0 6px}.sportShelf .decades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.themePicker label{font-weight:bold}@media(min-width:600px){.sportShelf .decades{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:400px){:root:not([data-theme=gold]) main{padding-left:8px;padding-right:8px}.pocket .price{font-size:10px!important}}:root:not([data-theme=gold]) :is(button,a,input,select):focus-visible{outline:2px dotted #000080;outline-offset:2px}
+
+.hitFolders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.hitFolder{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:64px;text-align:left;overflow-wrap:anywhere}.hitFolder strong{font-size:14px}.hitFolder small{font-size:11px}.hitFolder strong:first-letter{color:#b68a24}#hits39 .showcase button{min-width:0;overflow-wrap:anywhere}
+[hidden]{display:none!important}html[data-theme=win98] body{font-family:Tahoma,Verdana,Arial,sans-serif}html[data-theme=win98] .eraTile{background-image:linear-gradient(90deg,#0005 0 11%,#fff3 12%,transparent 14%)}html[data-theme=win98] .tabs button{font-size:12px;padding:8px 3px;min-width:0}#sports40{margin:12px 0}#settings40{margin:12px 0}html[data-theme=win98] .sectionHead h2{color:navy}html[data-theme=win98] #retroBook{background:#283b63}
+/* v4.1 mobile layout */
+.tabs button{min-height:44px} .tabs{padding-bottom:max(6px,env(safe-area-inset-bottom))} #retroPockets{grid-template-columns:repeat(3,minmax(0,1fr))} #retroBook{touch-action:pan-y} @media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
