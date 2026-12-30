@@ -65,7 +65,7 @@ function draw35(){
   $('csvImport').disabled=busy35||!ready35;$('reviewImport43').disabled=busy35||!ready35;
   const h=historyState35;
   $('history35').textContent=h.map(x=>[x.date?.slice(0,16).replace('T',' '),x.label,(x.added||0)+' added',(x.skipped||0)+' skipped',(x.review||0)+' review'].filter(Boolean).join(' · ')).join('\n')||'No import history yet';
-  $('undo35').disabled=busy35||!ready35||!h[0]?.ids?.length;
+  $('undo35').disabled=busy35||!ready35||!h.some(x=>x.ids?.length);
   if(!c)return;
   const compare=document.createElement('div');compare.className='reviewCompare43';compare.append(cardPreview35('Incoming card',c),cardPreview35('Existing card',null));root.append(compare);
   const select=document.createElement('select');select.id='match35';select.add(new Option('Choose existing match',''));
@@ -156,7 +156,7 @@ $('csvImport').onchange=async e=>{
     await refresh();updateStorage35();
     const next=mergeQueue35(queue35,result.review,cards);
     const saved=new Map(cards.map(c=>[c.id,c]));
-    const history=logEntry35({label:'CSV import',added:result.writes.length,skipped:p.skipped+result.skipped,review:p.review.length+result.review.length,ids:result.writes.map(c=>[c.id,JSON.stringify(saved.get(c.id)||c)])});
+    const history=(result.writes.length||p.review.length||result.review.length)?logEntry35({label:'CSV import',added:result.writes.length,skipped:p.skipped+result.skipped,review:p.review.length+result.review.length,ids:result.writes.map(c=>[c.id,JSON.stringify(saved.get(c.id)||c)])}):historyState35;
     try{await stateWrite35(next,history);queue35=next;historyState35=history}catch(err){queue35=next;historyState35=history;status35('Cards were saved. Review/history storage could not be updated: '+err.message);return}
     status35(result.writes.length+' added · '+(p.skipped+result.skipped)+' skipped · '+queue35.length+' total pending reviews');
   }catch(err){status35('Import stopped: '+err.message+'. Existing inventory is not replaced.')}finally{e.target.value='';busy35=false;draw35()}
@@ -164,14 +164,14 @@ $('csvImport').onchange=async e=>{
 $('undo35').onclick=async()=>{
   if(busy35||!ready35)return;busy35=true;draw35();
   try{
-    const last=historyState35[0];if(!last?.ids?.length)throw Error('Latest action is not an undoable bulk import.');
+    const undoIndex=historyState35.findIndex(x=>x.ids?.length);const last=historyState35[undoIndex];if(!last)throw Error('No undoable bulk import found.');
     if(!confirm('Remove only the unchanged cards from the last import?'))return;
     await new Promise((resolve,reject)=>{
       const t=db.transaction('cards','readwrite'),s=t.objectStore('cards'),r=s.getAll();let reason;
       r.onsuccess=()=>{try{const map=new Map(r.result.map(c=>[c.id,c]));if(last.ids.some(([id,json])=>JSON.stringify(map.get(id))!==json))throw Error('Imported records changed; undo blocked to protect edits.');last.ids.forEach(([id])=>s.delete(id))}catch(e){reason=e;t.abort()}};
       t.oncomplete=resolve;t.onabort=()=>reject(reason||t.error);t.onerror=()=>reject(reason||t.error);
     });
-    const next=historyState35.slice(1);await stateWrite35(queue35,next);historyState35=next;await refresh();updateStorage35();status35('Last unchanged bulk import reversed.');
+    const next=historyState35.filter((_,i)=>i!==undoIndex);await stateWrite35(queue35,next);historyState35=next;await refresh();updateStorage35();status35('Last unchanged bulk import reversed.');
   }catch(e){status35('Undo: '+e.message)}finally{busy35=false;draw35()}
 };
 $('checkPublish35').onclick=async()=>{try{const local=vaultSnapshot(await readAll()),r=await fetch('public-collection.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Public snapshot unavailable');const remote=await r.json();const canonical=x=>JSON.stringify([x.totalValue,x.cards.map(c=>JSON.stringify(c)).sort()]);$('publishStatus35').textContent=canonical(local)===canonical(remote)?'Public snapshot matches local collection.':'Public snapshot differs — export and upload an updated snapshot.'}catch(e){$('publishStatus35').textContent='Unable to verify: '+e.message}};
